@@ -51,7 +51,6 @@ Deploy to satge:
         - jsapp-build
     only:
         - develop
-    only:
         - tags
     script:
         - echo "Deploying to stage..."
@@ -65,9 +64,7 @@ Production approve:
         - jsapp-build
     only:
         - master
-    only:
         - develop
-    only:
         - tags
     script:
         - echo "Jsapp version $CI_COMMIT_REF_NAME got approved!"
@@ -80,8 +77,6 @@ Deploy to prod:
         - jsapp-build
     only:
         - master
-    only:
-        - tags
     script:
         - echo "Deploying to prod..."
         - docker login $DR_HOST -u $DR_USER -p $DP_PASS
